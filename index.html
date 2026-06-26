@@ -9,8 +9,10 @@
 </head>
 <body>
 
-    <header>
-        <h1>Kullanım Kılavuzu: SarpY v2.0</h1>
+   <header>
+        <div class="glitch-wrapper">
+            <h1 class="glitch-text" data-text="SARPY v2.0">SARPY v2.0</h1>
+        </div>
         <p>Ağır Mühendislik İş Yükleri İçin Tasarlanmamış Standart Ev Tipi Model</p>
     </header>
 
@@ -40,6 +42,15 @@
                         <span class="badge"><i class="fas fa-dumbbell"></i> Fiziksel Render Aktif</span>
                         <span class="badge"><i class="fas fa-swimmer"></i> Sıvı Soğutma Hazır</span>
                         <span class="badge warning"><i class="fas fa-exclamation-triangle"></i> Yaz Sıcağı Uyarısı</span>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/sarpyuksel/" target="_blank" class="social-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/sarpyuksel/" target="_blank" class="social-btn linkedin-btn">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
                     </div>
                 </div>
 
@@ -73,6 +84,7 @@
 
             <button class="tab-btn" onclick="openTab(event, 'surum')"><i class="fas fa-code-commit"></i> Sürüm Geçmişi</button>
             <button class="tab-btn" onclick="openTab(event, 'metrikler')"><i class="fas fa-chart-network"></i> Sistem Yetkinlikleri</button>
+            <button class="tab-btn" onclick="openTab(event, 'medya')"><i class="fas fa-headphones"></i> Eğlence Protokolleri</button>
         </div>
 
         <div id="ozellikler" class="tab-content active">
@@ -143,7 +155,7 @@
             <h2><i class="fas fa-server"></i> Geliştirilmiş Sistem Modülleri (Portfolyo)</h2>
             <p>SarpY v2.0 çekirdeği tarafından başarıyla derlenmiş, açık kaynaklı veya kapalı devre çalışan projelerin dökümantasyonudur. Detaylı log kayıtları için ilgili modülün üzerine tıklayınız.</p>
 
-                cordion">
+                
                 <button class="accordion-btn"><i class="fas fa-medal" style="color: #cd7f32;"></i> Acil Durum Afet Yönetim Çekirdeği (EBHACK-26) - 3.lük Ödülü</button>
                 <div class="accordion-panel">
                     <p><strong>Kategori:</strong> Hackathon Projesi / Otonom Kriz Yönetimi</p>
@@ -181,7 +193,7 @@
                     <div class="timeline-content">
                         <span class="date">Haziran 2026</span>
                         <h3>v2.2 - Kariyer Protokolleri & Finaller</h3>
-                        <p>Denizbank ve Valilik yaz stajı ağ bağlantıları kuruldu. Logic Design ve Elektronik Devreler sınavları atlatıldı.</p>
+                        <p>Yaz stajı ağ bağlantıları kuruldu. Sayısal Tasarım ve Elektronik Devreler sınavları atlatıldı.</p>
                     </div>
                 </div>
 
@@ -299,6 +311,39 @@
             </div>
         </div>
 
+        <div id="medya" class="tab-content">
+            <h2><i class="fas fa-compact-disc"></i> Medya Veritabanı ve Eğlence Protokolleri</h2>
+            <p>Sistem boşta (Idle) kaldığında RAM belleği temizlemek ve yaratıcılık çekirdeğini beslemek için tüketilen görsel ve işitsel içerikler.</p>
+
+            <div class="media-grid">
+                <div class="media-card">
+                    <h3><i class="fas fa-gamepad"></i> Taktiksel Simülasyonlar</h3>
+                    <ul>
+                        <li><strong>Detroit: Become Human:</strong> Yapay zeka felsefesi ve ahlaki karar motoru testleri.</li>
+                        <li><strong>Valorant:</strong> Yüksek stres altında taktiksel refleks ve network (iletişim) antrenmanı.</li>
+                        <li><strong>Assassin's Creed:</strong> Tarihi veritabanı senkronizasyonu ve açık dünya analizleri.</li>
+                    </ul>
+                </div>
+
+                <div class="media-card">
+                    <h3><i class="fas fa-film"></i> Görsel & Yazılı Veri Algısı</h3>
+                    <ul>
+                        <li><strong>Dune Evreni:</strong> Baharat rotaları ve Arrakis ekolojisi üzerine derinlemesine analiz.</li>
+                        <li><strong>Marvel Arşivi:</strong> Çizgi romanlar ve sinematik evrenin çapraz referanslı işlenmesi.</li>
+                        <li><strong>Bilim Kurgu Sineması:</strong> Gelecek projeksiyonları ve distopik yazılım mimarileri.</li>
+                    </ul>
+                </div>
+
+                <div class="media-card">
+                    <h3><i class="fas fa-music"></i> Ses Frekansları (Müzik)</h3>
+                    <ul>
+                        <li><strong>Kodlama Ritmi:</strong> Odaklanma modundayken Synthwave, Cyberpunk ve Lo-Fi altyapıları.</li>
+                        <li><strong>Overclock (Antrenman):</strong> Fitness sırasında BPM değeri yüksek, motivasyon artırıcı ritimler.</li>
+                        <li><strong>Sistem Soğutma:</strong> Gün sonu akustik ve chillout frekanslar.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
        
     </main>
 
@@ -377,5 +422,10 @@
         </div>
     </div>
 
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 </body>
 </html>

@@ -97,3 +97,36 @@ function updateEnergy(amount) {
         energyStatus.style.color = "#ff4444";
     }
 }
+
+// --- 3D HOLOGRAM TILT (FARE TAKİBİ) EFEKTİ ---
+// Efekt uygulanacak tüm kartları seçiyoruz
+const tiltCards = document.querySelectorAll('.card-glass, .image-card, .social-btn');
+
+tiltCards.forEach(card => {
+    card.addEventListener('mousemove', e => {
+        // Kartın ekrandaki pozisyonunu ve boyutunu al
+        const rect = card.getBoundingClientRect();
+        
+        // Farenin kart üzerindeki X ve Y koordinatları
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Farenin merkeze olan uzaklığını yüzde olarak hesapla (-0.5 ile 0.5 arası)
+        const xPct = x / rect.width - 0.5;
+        const yPct = y / rect.height - 0.5;
+        
+        // Transform ile X ve Y eksenlerinde döndür (Çarpanları değiştirerek etkiyi artırabilirsin)
+        const tiltX = yPct * -20; // Yukarı aşağı eğilme
+        const tiltY = xPct * 20;  // Sağa sola eğilme
+        
+        card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
+        // Fare üzerindeyken parlama efekti (Glow)
+        card.style.boxShadow = `0 20px 40px rgba(46, 204, 113, 0.2)`;
+    });
+
+    // Fare karttan çıkınca orijinal haline (0 dereceye) yumuşakça geri dönsün
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        card.style.boxShadow = `0 8px 32px rgba(0, 0, 0, 0.3)`; // Eski gölge
+    });
+});

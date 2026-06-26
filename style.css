@@ -917,3 +917,207 @@ footer {
     color: var(--accent-color);
     background: rgba(46, 204, 113, 0.05);
 }
+
+/* --- 1. DİNAMİK NEON KÜRELER (ARKA PLAN) --- */
+.bg-orbs {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1; /* Her şeyin en arkasında durur */
+    overflow: hidden;
+    background: var(--bg-color);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px); /* Işığı dağıtıp duman/neon efekti verir */
+    opacity: 0.3;
+    animation: float 12s infinite alternate ease-in-out;
+}
+
+.orb-1 { width: 400px; height: 400px; background: #2ecc71; top: -100px; left: -100px; }
+.orb-2 { width: 500px; height: 500px; background: #0058a3; bottom: -150px; right: -100px; animation-delay: -4s; }
+.orb-3 { width: 300px; height: 300px; background: #8e44ad; top: 40%; left: 30%; animation-delay: -8s; }
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(80px, 60px) scale(1.3); }
+}
+
+/* Sayfa arka planını şeffaf yapalım ki arkadaki ışıklar camdan (glassmorphism) gözüksün */
+body {
+    background-color: transparent !important;
+}
+
+/* --- 2. SİBER GLITCH (HATA) BAŞLIK EFEKTİ --- */
+.glitch-wrapper {
+    display: inline-block;
+    position: relative;
+}
+
+.glitch-text {
+    font-size: 3.5rem;
+    font-weight: 900;
+    position: relative;
+    color: white;
+    text-shadow: 0 0 20px var(--accent-glow);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+/* Başlığın kırmızı ve mavi kopyalarını üst üste bindirip kesiyoruz */
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: transparent;
+}
+
+.glitch-text::before {
+    left: 3px;
+    text-shadow: -2px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -3px;
+    text-shadow: -2px 0 #00ff88;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip: rect(15px, 9999px, 45px, 0); }
+    10% { clip: rect(55px, 9999px, 90px, 0); }
+    20% { clip: rect(10px, 9999px, 30px, 0); }
+    30% { clip: rect(75px, 9999px, 85px, 0); }
+    100% { clip: rect(15px, 9999px, 45px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    15% { clip: rect(20px, 9999px, 40px, 0); }
+    25% { clip: rect(80px, 9999px, 110px, 0); }
+    35% { clip: rect(10px, 9999px, 50px, 0); }
+    100% { clip: rect(65px, 9999px, 100px, 0); }
+}
+
+/* 3D Tilt geçişinin yumuşak olması için transition ekliyoruz */
+.card-glass, .image-card {
+    transition: transform 0.1s ease-out, box-shadow 0.3s;
+    transform-style: preserve-3d;
+}
+
+/* --- SOSYAL AĞ PORTLARI (BUTONLAR) --- */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    border-top: 1px solid #30363d;
+    padding-top: 20px;
+}
+
+.social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #c9d1d9;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    transition: all 0.1s ease-out; /* 3D Efekti için hızlı geçiş */
+    transform-style: preserve-3d;
+}
+
+.social-btn i {
+    font-size: 1.2rem;
+    transform: translateZ(20px); /* İkonu 3D olarak bir tık öne çıkarır */
+}
+
+/* GitHub Parlaması */
+.github-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* LinkedIn Parlaması */
+.linkedin-btn:hover {
+    background: rgba(10, 102, 194, 0.15);
+    border-color: #0a66c2;
+    color: #6bc5ff;
+    box-shadow: 0 10px 25px rgba(10, 102, 194, 0.4);
+}
+
+/* --- MEDYA VE EĞLENCE PANELI (HOBİLER) --- */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.media-card {
+    background: linear-gradient(145deg, rgba(22,27,34,0.6), rgba(13,17,23,0.8));
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: 16px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 25px rgba(46, 204, 113, 0.15);
+}
+
+.media-card h3 {
+    margin-top: 0;
+    color: var(--accent-color);
+    font-size: 1.15rem;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.media-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.media-card li {
+    margin-bottom: 15px;
+    color: #c9d1d9;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Şık Liste İşaretçisi */
+.media-card li::before {
+    content: "▹";
+    color: var(--accent-color);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+}
+
+.media-card li strong {
+    color: #fff;
+    display: block;
+    margin-bottom: 3px;
+}
