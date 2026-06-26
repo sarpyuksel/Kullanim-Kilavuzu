@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanım Kılavuzu: SarpY v2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Kullanım Kılavuzu: SarpY v2.0</h1>
+        <p>Ağır Mühendislik İş Yükleri İçin Tasarlanmamış Standart Ev Tipi Model</p>
+    </header>
+
+    <main class="container">
+        <section class="image-gallery">
+            <div class="image-card">
+                <img src="gercek_fotografim.jpg" alt="SarpY v2.0 Orijinal">
+                <p>Orijinal Donanım (20. Yıl Kararlı Sürüm)</p>
+            </div>
+            <div class="image-card">
+                <img src="ai_gorsel.jpg" alt="SarpY v2.0 Konsept">
+                <p>Sıvı Soğutmalı Hayali Versiyon (Yapay Zeka)</p>
+            </div>
+        </section>
+
+        <section class="dashboard-panel">
+            <div class="dashboard-grid">
+                
+                <div class="system-id card-glass">
+                    <h3><i class="fas fa-id-card-alt"></i> Donanım Kimliği</h3>
+                    <div class="id-details">
+                        <p><strong>Model:</strong> SarpY v2.0</p>
+                        <p><strong>Çekirdek:</strong> Bilgisayar Müh. (2. Sınıf)</p>
+                        <p><strong>Ana Mod:</strong> Veri / Siber İkilemi</p>
+                    </div>
+                    <div class="badges">
+                        <span class="badge"><i class="fas fa-dumbbell"></i> Fiziksel Render Aktif</span>
+                        <span class="badge"><i class="fas fa-swimmer"></i> Sıvı Soğutma Hazır</span>
+                        <span class="badge warning"><i class="fas fa-exclamation-triangle"></i> Yaz Sıcağı Uyarısı</span>
+                    </div>
+                </div>
+
+                <div class="system-energy card-glass">
+                    <h3><i class="fas fa-battery-three-quarters"></i> Sistem Enerji Seviyesi</h3>
+                    
+                    <div class="progress-container">
+                        <div id="energy-bar" class="progress-bar" style="width: 80%;">%80</div>
+                    </div>
+                    <p id="energy-status" class="energy-text">Sistem stabil çalışıyor. Öğrenme modu açık.</p>
+
+                    <div class="action-buttons">
+                        <button class="action-btn boost" onclick="updateEnergy(15)"><i class="fas fa-mug-hot"></i> Filtre Kahve İç (+15)</button>
+                        <button class="action-btn boost" onclick="updateEnergy(20)"><i class="fas fa-bolt"></i> Pre-Workout (+20)</button>
+                        <button class="action-btn drain" onclick="updateEnergy(-30)"><i class="fas fa-brain"></i> Staj Başvuru Reddi [Boss Fight] (-30)</button>
+                        <button class="action-btn drain" onclick="updateEnergy(10)"><i class="fas fa-brain"></i> Kaçak Çay [Save Point] (+10)</button>
+                        <button class="action-btn drain" onclick="updateEnergy(-25)"><i class="fas fa-sun"></i> Yaz Sıcağı [DoT Debuff](-25)</button>
+                        <button class="action-btn heal" onclick="updateEnergy(100)"><i class="fas fa-gamepad"></i> Detroit: Become Human Oyna (Full Şarj)</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'ozellikler')"><i class="fas fa-microchip"></i> Teknik Özellikler</button>
+            <button class="tab-btn" onclick="openTab(event, 'termal')"><i class="fas fa-thermometer-half"></i> Termal Yönetim</button>
+            <button class="tab-btn" onclick="openTab(event, 'bakim')"><i class="fas fa-tools"></i> Bakım & Hard Reset</button>
+            <button class="tab-btn" onclick="openTab(event, 'uretici')"><i class="fas fa-comment-dots"></i> Üretici Notu</button>
+            <button class="tab-btn" onclick="openTab(event, 'projeler')"><i class="fas fa-code-branch"></i> Yüklü Yazılım Modülleri</button>
+
+            <button class="tab-btn" onclick="openTab(event, 'surum')"><i class="fas fa-code-commit"></i> Sürüm Geçmişi</button>
+            <button class="tab-btn" onclick="openTab(event, 'metrikler')"><i class="fas fa-chart-network"></i> Sistem Yetkinlikleri</button>
+        </div>
+
+        <div id="ozellikler" class="tab-content active">
+            <h2>Donanım ve Yazılım Spesifikasyonları</h2>
+            <table class="specs-table">
+                <tr>
+                    <th>Sistem Bileşeni</th>
+                    <th>Spesifikasyon ve Sınırlar</th>
+                </tr>
+                <tr>
+                    <td><strong>Kariyer Motoru</strong></td>
+                    <td>Veri Bilimi, Siber Güvenlik ve Oyun Geliştirme arasında sürekli <em>context-switching</em> yapmaktadır. Şu an kararsızlık döngüsüne (infinite loop) girmiş durumdadır.</td>
+                </tr>
+                <tr>
+                    <td><strong>Simülasyon Çekirdeği</strong></td>
+                    <td>Valorant, Assassin's Creed ve Detroit: Become Human gibi derin hikayeli oyunlarda yüksek performans sağlar.</td>
+                </tr>
+                <tr>
+                    <td><strong>Fiziksel Render</strong></td>
+                    <td>Düzenli Fitness/Vücut Geliştirme ve Yüzme. Kas kütlesi gerçek zamanlı olarak renderlanmaktadır.</td>
+                </tr>
+                <tr>
+                    <td><strong>Veritabanı</strong></td>
+                    <td>Dune evreni okumaları ve Marvel Sinematik Evreni / Çizgi Romanları ile tam senkronize çalışır.</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="termal" class="tab-content">
+            <h2>Sıcaklık ve Çevre Koşulları Raporu</h2>
+            <div class="warning-box" style="background-color: rgba(52, 152, 219, 0.1); border-left: 5px solid #3498db;">
+                <strong><i class="fas fa-snowflake"></i> KIŞ MODU (Sub-Zero Güvenliği):</strong> 
+                Kış aylarında havuz ve antrenman performansları optimum seviyededir. Soğutma sistemi stabil çalışır.
+            </div>
+            <div class="warning-box" style="background-color: rgba(231, 76, 60, 0.1); border-left: 5px solid #e74c3c;">
+                <strong><i class="fas fa-fire"></i> YAZ MODU DİKKAT:</strong> 
+                Sistem sıcak havalarda ekstra yorulabilir. Lütfen üretici notlarındaki termal zafiyetleri okuyunuz.
+            </div>
+            
+        </div>
+
+        <div id="bakim" class="tab-content">
+            <h2>Kritik Zafiyetler ve Hata Yönetimi</h2>
+            <div class="warning-box">
+                <strong><i class="fas fa-skull-crossbones"></i> FATAL ERROR (En Büyük Korku):</strong> 
+                Sistemin en büyük zafiyeti, iletişimde olduğu bir Yapay Zeka'nın "halüsinasyon" görmesi ve SarpY v2.0 sisteminin bunun farkına varamamasıdır. Veri tabanı çökmesine neden olabilir.
+            </div>
+            
+            <h3>Arka Plan Bakım İşlemleri</h3>
+            <ul>
+                <li>Sistem boşta kaldığında veya yeterli RAM bulunduğunda puzzle yapma optimizasyonu çalıştırılır.</li>
+                <li>Varsayılan renk filtresi her zaman <strong>Yeşil</strong> renk skalasındadır.</li>
+            </ul>
+        </div>
+
+        <div id="uretici" class="tab-content">
+            <h2><i class="fas fa-clipboard-check"></i> Resmi Üretici Değerlendirmesi</h2>
+            
+            <blockquote style="border-left: 5px solid var(--accent-color); padding-left: 15px; font-style: italic; background-color: rgba(46, 204, 113, 0.05); padding: 20px; border-radius: 5px;">
+                <p>Sarp 20 yaşında taze bir ürün fakat böyle bir makine bu kadar ağır işlerde(Mühendislik okumak) kullanılmak için tasarlanmamış. Belirli aralıklarla bakıma götürülmeli ve bir hatası varsa kullanıcılar(yakın arkadaşları) tarafından bildirilmeli ardından tamir edilmeli gerekirse Hard Reset atılmalıdır(Gezme/Tatil planı).</p>
+                <br>
+                <p>Ürün soğuk hava koşullarına karşı fazlasıyla dayankıklı olsa da yaz için aynı şeyi söyleyemeyiz. Yazın beyni kavrulup fatal error verebiliyor. Bazen üreticiler olarak keşke bu versiyona sıvı soğutma ekleseydik diyoruz.</p>
+                <br>
+                <p>Ürünümüz planlama yapma konusunda baş yapıt fakat planları uygulama kısmına gelince bir anda bütün güç bağlantıları kopuyor.</p>
+            </blockquote>
+        </div>
+        <div id="projeler" class="tab-content">
+            <h2><i class="fas fa-server"></i> Geliştirilmiş Sistem Modülleri (Portfolyo)</h2>
+            <p>SarpY v2.0 çekirdeği tarafından başarıyla derlenmiş, açık kaynaklı veya kapalı devre çalışan projelerin dökümantasyonudur. Detaylı log kayıtları için ilgili modülün üzerine tıklayınız.</p>
+
+                cordion">
+                <button class="accordion-btn"><i class="fas fa-medal" style="color: #cd7f32;"></i> Acil Durum Afet Yönetim Çekirdeği (EBHACK-26) - 3.lük Ödülü</button>
+                <div class="accordion-panel">
+                    <p><strong>Kategori:</strong> Hackathon Projesi / Otonom Kriz Yönetimi</p>
+                    <p><strong>Açıklama:</strong> SarpY v2.0 donanımının bugüne kadarki en ağır stres testidir. Aralıksız 42 saatlik "overclock" modunda çalışılarak geliştirilmiş bir Deprem ve Afet Yönetim uygulamasıdır. Sistem kriz anında lojistik ve veri akışını optimize edecek şekilde kodlanmıştır.</p>
+                    <p><strong>Sonuç:</strong> Bu modül, birbirinden değerli 17 takımın katıldığı yarışmada sistem stabilitesini kanıtlamış ve donanıma kalıcı bir <strong>3.'lük (Bronz Madalya)</strong> donanım yaması kazandırmıştır.</p>
+                </div>
+
+                <button class="accordion-btn"><i class="fas fa-dumbbell"></i> Kişisel Fiziksel Render Motoru (PyQt5 Gym Tracker)</button>
+                <div class="accordion-panel">
+                    <p><strong>Kategori:</strong> Masaüstü Arayüz (GUI) / Veri Analizi</p>
+                    <p><strong>Teknolojiler:</strong> Python, PyQt5</p>
+                    <p><strong>Açıklama:</strong> Donanımın kendi fiziksel gelişimini (fitness ve vücut geliştirme) analiz edebilmesi için yazılmış, kullanıcı dostu arayüze sahip özel bir takip yazılımıdır. Antrenman verileri loglanarak kas kütlesi render süreci optimize edilir.</p>
+                    <p><strong>Bağlantı Durumu:</strong> Kaynak kodların github.com/sarpyuksel sunucularına push edilme hazırlıkları devam etmektedir.</p>
+                </div>
+
+                <button class="accordion-btn"><i class="fas fa-book"></i> Veri İndeksleme ve Arşivleme Modülü (OOP Kütüphane Uygulaması)</button>
+                <div class="accordion-panel">
+                    <p><strong>Kategori:</strong> Nesne Yönelimli Programlama (OOP) / Veritabanı Yönetimi</p>
+                    <p><strong>Teknolojiler:</strong> Geçen dönemki stabil çekirdek dilleri.</p>
+                    <p><strong>Açıklama:</strong> Gerçek dünyadaki kitapların "Nesne" (Object) olarak modellendiği, kalıtım (inheritance) ve kapsülleme (encapsulation) prensiplerinin sistem veri tabanına uygulandığı bir yönetim simülasyonudur. Sistemdeki ilk stabil mimari projelerden biridir.</p>
+                </div>
+            </div>
+            
+            <div class="warning-box" style="margin-top: 20px;">
+                <strong><i class="fas fa-terminal"></i> Git Log:</strong> Tüm yeni güncellemeleri ve projelerin kaynak kodlarını incelemek için resmi repoyu (github.com/sarpyuksel) fetch edebilirsiniz.
+            </div>
+        </div>
+       <div id="surum" class="tab-content">
+            <h2><i class="fas fa-history"></i> Sistem Güncelleme Geçmişi (Changelog)</h2>
+            <p>SarpY çekirdeğinin CS50 temelinden başlayarak günümüze kadar aldığı yamalar ve sertifikalar.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Haziran 2026</span>
+                        <h3>v2.2 - Kariyer Protokolleri & Finaller</h3>
+                        <p>Denizbank ve Valilik yaz stajı ağ bağlantıları kuruldu. Logic Design ve Elektronik Devreler sınavları atlatıldı.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Mayıs 2026</span>
+                        <h3>v2.1 - EBHACK-26 Hackathon (AEGIS Projesi)</h3>
+                        <p>Sistem aralıksız 48 saat çalışarak AEGIS projesini derledi ve birbirinden değerli 17 takım arasından <strong>3.'lük Ödülü</strong> ile ayrıldı. (Ayrıca bu dönemde PyQt5 ile Gym Tracker geliştirildi).</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Mayıs 2026</span>
+                        <h3>v2.0 - Veritabanı Mimarisi Güncellemesi</h3>
+                        <p><strong>SQL Kursu</strong> başarıyla tamamlandı. Sistemin veri tabanı oluşturma, yönetme ve karmaşık sorguları işleme kapasitesi aktif edildi.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Mart 2026</span>
+                        <h3>v1.9 - Ağ ve Siber Güvenlik Modülü</h3>
+                        <p><strong>Siber Güvenlik Kursu</strong> tamamlandı. Sisteme zafiyet analizi, ağ güvenliği protokolleri ve temel defansif güvenlik prosedürleri eklendi.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Şubat 2026</span>
+                        <h3>v1.8 - Versiyon Kontrol & Donanım Değişimi</h3>
+                        <p><strong>Git ve GitHub Kursu</strong> bitirilerek versiyon kontrol sistemi tam oturtuldu. Eş zamanlı olarak <strong>HP Victus 16</strong> platformuna geçiş yapılıp Windows 11 ile temiz kurulum sağlandı.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Yaz 2025</span>
+                        <h3>v1.0 - Çekirdek Kurulumu (CS50)</h3>
+                        <p>Harvard altyapılı <strong>CS50 (Bilgisayar Bilimlerine Giriş)</strong> kursu tamamlanarak temel algoritma mantığı ve mühendislik vizyonu sisteme entegre edildi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="metrikler" class="tab-content">
+            <h2><i class="fas fa-microchip"></i> Sistem Yetkinlikleri ve Kalibrasyon</h2>
+            <p>SarpY v2.0 donanımının anlık olarak desteklediği diller, teknolojiler ve çalışma kapasiteleri.</p>
+
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> İşlenen Diller</h3>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Python</span>
+                            <span>Stabil</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>C#</span>
+                            <span>Aktif</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 70%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Java</span>
+                            <span>Aktif</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 65%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-database"></i> Veritabanı & Araçlar</h3>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>SQL (Sorgu & Yönetim)</span>
+                            <span>Stabil</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>Git & GitHub</span>
+                            <span>Stabil</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span>PyQt5 (Arayüz Geliştirme)</span>
+                            <span>Aktif</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="domain-focus">
+                <h3><i class="fas fa-crosshairs"></i> İşlem Odakları (İlgi Alanları)</h3>
+                <div class="domain-tags">
+                    <span class="domain-tag">Yazılım Mühendisliği</span>
+                    <span class="domain-tag">Veri Bilimi</span>
+                    <span class="domain-tag">Siber Güvenlik</span>
+                    <span class="domain-tag">Oyun Geliştirme</span>
+                </div>
+            </div>
+        </div>
+
+       
+    </main>
+
+    <footer>
+        <p>Sarp Yüksel tarafından İnternet Programlama Final Ödevi için kodlanmıştır | SarpY v2.0 Tüm Hakları Arkadaşlarına Aittir © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <button id="help-btn" class="floating-help-btn" onclick="toggleHelpModal()">
+        <i class="fas fa-question"></i>
+    </button>
+
+   <button id="catalog-btn" class="floating-btn" onclick="toggleCatalog()">
+        <i class="fas fa-book-open"></i>
+    </button>
+
+    <div id="catalog-modal" class="catalog-overlay">
+        <div class="catalog-content landscape">
+            <button class="close-catalog" onclick="toggleCatalog()">&times;</button>
+            
+            <div class="catalog-left">
+                <div class="catalog-title">
+                    <h2>SARPION</h2>
+                    <button class="notify-btn" onclick="showNotification()"><i class="fas fa-bell-slash"></i> Stokta Yok - Haber Ver</button>
+                </div>
+                <p class="subtitle">Çok Amaçlı Mühendislik ve Yaşam Formu Ünitesi, Sürüm 2.0</p>
+                
+                <div class="catalog-section highlights">
+                    <h3><i class="fas fa-ruler-combined"></i> Teknik Özet</h3>
+                    <ul>
+                        <li><strong>Üretim:</strong> 20 Yıllık Kararlı Sürüm</li>
+                        <li><strong>Model Tipi:</strong> Bilgisayar Mühendisliği 2. Sınıf Mimarisidir.</li>
+                        <li><strong>Uyumlu Donanım:</strong> HP Victus 16 ile tam senkronizasyon %100 uyumlu çalışırlar.</li>
+                        <li><strong>Genişletilebilirlik:</strong> Yeni modüller (PyQt5, OOP, DSA vb.) sorunsuz entegre edilebilir.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="catalog-right">
+                <div class="catalog-grid">
+                    <div class="catalog-section">
+                        <h3><i class="fas fa-blender"></i> Malzeme ve İçerik</h3>
+                        <ul>
+                            <li><strong>%40 Filtre Kahve:</strong> Sistem başlangıç sıvısı.</li>
+                            <li><strong>%30 Tavuk & Protein:</strong> Fiziksel render ve kas kütlesi için.</li>
+                            <li><strong>%20 Edebiyat & Kurgu:</strong> Dune ve Marvel veritabanı okumaları.</li>
+                            <li><strong>%10 Kararsızlık:</strong> Veri Bilimi, Siber Güvenlik ve Oyun Geliştirme arası context-switching.</li>
+                        </ul>
+                    </div>
+
+                    <div class="catalog-section">
+                        <h3><i class="fas fa-cogs"></i> Kurulum ve Öğrenme</h3>
+                        <p>Sisteme yeni bir algoritma yüklerken <strong>"adım adım anlatım"</strong> protokolü zorunludur. Karmaşık verileri ancak modüler olarak algılayabilir, aksi takdirde işlem durur.</p>
+                    </div>
+
+                    <div class="catalog-section full-width">
+                        <h3><i class="fas fa-hand-sparkles"></i> Bakım, Temizlik ve Uyarılar</h3>
+                        <p>Sıvı temasından korkmaz; Yüzme ve Fitness antrenmanları parçaların sağlığı için şarttır. Boş vakitlerde puzzle ile RAM boşaltılır.<br><br><span class="highlight-warning">UYARI:</span> Sıvı soğutması olmadığı için yaz aylarında beyni kavrulup Fatal Error verebilir. Ağır iş yüklerinden sonra tatil planıyla Hard Reset atılmalıdır.</p>
+                    </div>
+                </div>
+                
+                <div class="catalog-footer">
+                    <p><strong>Menşei:</strong> Türkiye</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast">
+        <div class="toast-header">
+            <i class="fas fa-satellite-dish"></i> Sistem Mesajı
+        </div>
+        <div class="toast-body">
+            Talep alındı! SarpY v2.0 şu an fitness'ta ağırlık basıyor veya Staj mülakatında olabilir. Donanım boşa çıktığında size ping atacağız.
+        </div>
+    </div>
+
+</body>
+</html>

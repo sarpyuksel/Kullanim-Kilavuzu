@@ -1,0 +1,5 @@
+Ürünün tanıtım sayfası gibi bir şey olsun. Mesela SarpY 20 yaşında ama böyle bir makine bu kadar ağır işlerde(Mühendislik okumak) kullanılmak için tasarlanmamış. Belirli aralıklarla bakıma götürülmeli ve bir hatası varsa kullanıcılar(yakın arkadaşları) tarafından bildirilmeli ardından tamir edilmeli gerekirse Hard Reset atılmalıdır(Gezme/Tatil planı).
+
+Ürün soğuk hava koşullarına karşı fazlasıyla dayankıklı olsa da yaz için aynı şeyi söyleyemeyiz. Yazın beyni kavrulup fatal error verebiliyor. Bazen üreticiler olarak keşke bu versiyona sıvı soğutma ekleseydik diyoruz. 
+
+Ürünümüz planlama yapma konusunda baş yapıt fakat planları uygulama kısmına gelince bir anda bütün güç bağlantıları kopuyor.
