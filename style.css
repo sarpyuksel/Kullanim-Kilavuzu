@@ -1369,3 +1369,41 @@ body {
         text-align: left;
     }
 }
+
+/* --- EN ÜST PROFIL FOTOĞRAFI (AVATAR) --- */
+.profile-avatar {
+    width: 160px; /* Fotoğrafın büyüklüğü */
+    height: 160px;
+    margin: 0 auto 25px auto; /* Tam ortaya hizalar ve altıyla boşluk bırakır */
+    border-radius: 50%; /* Tam yuvarlak yapar */
+    padding: 4px; /* Renkli çerçeve kalınlığı */
+    background: linear-gradient(135deg, var(--accent-color), #0d1117); /* Yeşil ve siyah gradient çerçeve */
+    box-shadow: 0 0 25px rgba(46, 204, 113, 0.4); /* Neon yeşil dış parlama */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fotoğrafı ezmeden yusyuvarlak keser */
+    border-radius: 50%;
+    border: 4px solid #0d1117; /* Dış neonla resim arasına siyah boşluk atar */
+}
+
+/* Farenle üzerine geldiğinde (Hover) büyüme ve dönme efekti */
+.profile-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 40px rgba(46, 204, 113, 0.6);
+}
+
+/* --- TEKİL PROFİL KARTI ORTALAMA --- */
+.image-gallery {
+    display: flex;
+    justify-content: center; /* Kartı tam ortaya alır */
+    margin-bottom: 30px;
+}
+
+.single-hero-card {
+    max-width: 450px; /* Çok devasa olmasını engeller */
+    width: 100%;
+}
