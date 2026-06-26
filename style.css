@@ -302,7 +302,7 @@ footer {
     background: #0a0f0d;
 }
 
-/* --- YÜZEN KATALOG BUTONU (FAB) --- */
+/* --- YÜZEN SİBER ÇARK BUTONU (FAB) --- */
 .floating-btn {
     position: fixed;
     bottom: 30px;
@@ -310,24 +310,56 @@ footer {
     width: 65px;
     height: 65px;
     border-radius: 50%;
-    background-color: #fbd300; /* IKEA Sarısı */
-    color: #0058a3; /* IKEA Mavisi */
-    border: none;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    background: #0d1117; /* Koyu siber arka plan */
+    color: var(--accent-color); /* Neon yeşil ikon */
+    border: 2px solid var(--accent-color);
     font-size: 26px;
     cursor: pointer;
     z-index: 999;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Nefes alan neon parlama animasyonu */
+    animation: neon-pulse 1.5s infinite alternate ease-in-out; 
 }
 
+/* İçindeki çarkın standart yavaş dönüşü */
+.floating-btn i {
+    animation: spin-gear 4s linear infinite; 
+}
+
+/* Üzerine gelindiğinde (Hover) patlama efekti */
 .floating-btn:hover {
-    transform: scale(1.1) translateY(-5px);
-    box-shadow: 0 10px 25px rgba(251, 211, 0, 0.4);
+    transform: scale(1.15);
+    background: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 30px var(--accent-color), 0 0 15px #fff;
+    border-color: #fff;
 }
 
+/* Fare üzerine gelince çark hızlanır (Overclock) */
+.floating-btn:hover i {
+    animation: spin-gear 0.6s linear infinite; 
+}
+
+/* --- ÇARK ANİMASYONLARI (KEYFRAMES) --- */
+
+/* Nefes Alan Neon Parlaması */
+@keyframes neon-pulse {
+    0% { 
+        box-shadow: 0 0 5px rgba(46, 204, 113, 0.2), inset 0 0 5px rgba(46, 204, 113, 0.2); 
+    }
+    100% { 
+        box-shadow: 0 0 20px rgba(46, 204, 113, 0.8), inset 0 0 10px rgba(46, 204, 113, 0.5); 
+    }
+}
+
+/* Sonsuz Dönüş Fiziği */
+@keyframes spin-gear {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
 /* --- TAM EKRAN KATALOG OVERLAY --- */
 .catalog-overlay {
     display: none;
@@ -1120,4 +1152,220 @@ body {
     color: #fff;
     display: block;
     margin-bottom: 3px;
+}
+
+/* --- YENİ TEKNİK ÖZELLİKLER MODALI (DERLİ TOPLU) --- */
+.specs-modal-content {
+    background: linear-gradient(145deg, #161b22, #0d1117);
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 20px;
+    border: 1px solid #30363d;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+    padding: 40px;
+}
+
+.specs-grid-layout {
+    display: grid;
+    grid-template-columns: 35% 65%; /* Sol görsel %35, Sağ tablo %65 */
+    gap: 40px;
+}
+
+/* --- SOL PANEL (GÖRSEL VE 2X2 GRID) --- */
+.specs-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.specs-image-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.specs-image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.15); /* Hafif siber parlama */
+}
+
+.quick-status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.status-pill {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #30363d;
+    padding: 15px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.3s ease;
+}
+
+.status-pill:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+}
+
+.status-pill i {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.status-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-text span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-text strong {
+    font-size: 0.9rem;
+    color: #fff;
+    margin-top: 2px;
+}
+
+/* --- SAĞ PANEL (TEKNİK TABLO) --- */
+.specs-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.technical-table-container {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    overflow: hidden; /* Kenar yuvarlamalarını keser */
+}
+
+/* Tablonun üst başlık kısmı (Arkadaştaki koyu mavi alan gibi ama siber tarz) */
+.table-header {
+    background: linear-gradient(90deg, #1f2937, #111827);
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.table-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.model-badge {
+    background: rgba(46, 204, 113, 0.2);
+    color: var(--accent-color);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.table-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.table-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.2s;
+}
+
+.table-list li:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.table-list li:last-child {
+    border-bottom: none;
+}
+
+.row-title {
+    color: var(--text-muted);
+    font-weight: 500;
+    width: 35%;
+}
+
+.row-data {
+    color: #c9d1d9;
+    font-weight: 600;
+    width: 65%;
+    text-align: right;
+}
+
+/* --- SERTİFİKALAR BÖLÜMÜ (EN ALT) --- */
+.specs-certifications {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.cert-title {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.cert-badge {
+    background: rgba(46, 204, 113, 0.1);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.cert-badge:hover {
+    background: var(--accent-color);
+    color: #000;
+}
+
+/* Mobilde alt alta geçmesi için */
+@media (max-width: 900px) {
+    .specs-grid-layout {
+        grid-template-columns: 1fr;
+    }
+    .specs-modal-content {
+        padding: 20px;
+    }
+    .table-list li {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .row-title, .row-data {
+        width: 100%;
+        text-align: left;
+    }
 }
